@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Columnar Transposition Cipher | InfoSec Project</title>
+<style>
+:root{--bg:#0b1020;--panel:#131b30;--panel2:#18233d;--text:#edf2ff;--muted:#aab6d3;--cyan:#55d6d2;--blue:#7aa7ff;--line:#2a3858;--gold:#ffd166}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#1c3154 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.65}
+header{position:sticky;top:0;z-index:5;background:#0b1020eF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{max-width:1150px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:800;letter-spacing:.4px}.brand span{color:var(--cyan)}nav{display:flex;gap:15px;flex-wrap:wrap}nav a{color:var(--muted);text-decoration:none;font-size:.9rem}nav a:hover{color:var(--cyan)}
+main{max-width:1100px;margin:auto;padding:30px 22px 70px}.hero{padding:64px 0 46px;max-width:850px}.eyebrow{color:var(--cyan);font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:.78rem}.hero h1{font-size:clamp(2.3rem,6vw,4.6rem);line-height:1.08;margin:14px 0}.hero h1 span{color:var(--cyan)}.hero p{font-size:1.12rem;color:var(--muted);max-width:720px}.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:5px 12px;color:var(--muted);font-size:.82rem;margin:5px 5px 0 0}
+section{padding:28px 0;scroll-margin-top:85px}.section-head{margin-bottom:18px}.section-head h2{font-size:1.8rem;margin:0 0 5px}.section-head p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:linear-gradient(145deg,var(--panel),#10182a);border:1px solid var(--line);border-radius:17px;padding:21px;box-shadow:0 12px 30px #0002}.card h3{margin:0 0 9px}.card p,.card li{color:var(--muted)}.card ul{padding-left:20px}.accent{color:var(--cyan)}.muted{color:var(--muted)}.steps{counter-reset:step}.step{position:relative;padding:2px 0 18px 48px}.step:before{counter-increment:step;content:counter(step);position:absolute;left:0;top:0;width:31px;height:31px;border-radius:10px;background:#203b55;color:var(--cyan);display:grid;place-items:center;font-weight:800}
+label{display:block;font-weight:650;margin:12px 0 6px}input,textarea{width:100%;padding:12px 13px;border-radius:10px;border:1px solid var(--line);background:#0b1325;color:var(--text);font:inherit;outline:none}input:focus,textarea:focus{border-color:var(--cyan)}textarea{min-height:90px;resize:vertical}.btn{border:0;border-radius:10px;padding:11px 17px;margin:12px 8px 0 0;background:var(--cyan);color:#07151c;font-weight:800;cursor:pointer}.btn.secondary{background:#263858;color:var(--text);border:1px solid var(--line)}.result{margin-top:15px;padding:14px;border:1px dashed #42617e;border-radius:11px;background:#0a1426;overflow-wrap:anywhere}.matrix-wrap{overflow-x:auto;margin-top:12px}.matrix{border-collapse:collapse;min-width:100%;font-family:ui-monospace,monospace}.matrix th,.matrix td{border:1px solid var(--line);padding:8px 11px;text-align:center}.matrix th{background:#203451;color:var(--cyan)}.matrix td{background:#101b30}.notice{border-left:3px solid var(--gold);padding:10px 14px;background:#2b261a66;color:#e9d9ad;border-radius:0 9px 9px 0}.qa{border-bottom:1px solid var(--line);padding:13px 0}.qa b{color:var(--cyan)}footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);text-align:center;font-size:.9rem}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column}nav{gap:10px}.hero{padding-top:42px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand">INFOSEC <span>LAB</span></div><nav>
+<a href="#overview">Overview</a><a href="#algorithm">Algorithm</a><a href="#tool">Cipher Tool</a><a href="#security">Security</a><a href="#applications">Applications</a>
+</nav></div></header>
+<main>
+<div class="hero">
+<div class="eyebrow">Information Security Project</div>
+<h1>Columnar <span>Transposition</span> Cipher</h1>
+<p>An interactive learning project that explains how a classical transposition cipher rearranges plaintext characters using a keyword, and demonstrates encryption and decryption.</p>
+<div><span class="tag">Classical Cryptography</span><span class="tag">Transposition Cipher</span><span class="tag">Interactive Demonstration</span></div>
+<div class="card" style="display:inline-block;margin-top:22px;padding:12px 18px">
+<strong>Student:</strong> M. Awaiz Munawar &nbsp; | &nbsp; <strong>Roll No:</strong> 25011598-147
+</div>
+</div>
+
+<section id="overview">
+<div class="section-head"><h2>01. Introduction</h2><p>What is the Columnar Transposition Cipher?</p></div>
+<div class="card"><p>The <b>Columnar Transposition Cipher</b> is a classical encryption technique. It does not replace letters with other letters. Instead, it rearranges their positions according to a secret keyword.</p><p>The plaintext is written row by row in a grid. The columns are then read in the alphabetical order of the keyword's letters to produce the ciphertext.</p><div class="notice">Important: This cipher is useful for learning cryptography, but it is not secure for protecting modern sensitive information.</div></div>
+</section>
+
+<section id="algorithm">
+<div class="section-head"><h2>02. How the Algorithm Works</h2><p>Example using plaintext “WE ARE DISCOVERED” and keyword “ZEBRA”.</p></div>
+<div class="grid">
+<div class="card"><h3>Encryption steps</h3><div class="steps">
+<div class="step">Remove spaces and unsupported characters, and convert the message to uppercase: <b>WEAREDISCOVERED</b>.</div>
+<div class="step">Write the message row by row under the keyword <b>ZEBRA</b>.</div>
+<div class="step">If the final row is incomplete, add padding letters (this demo uses X).</div>
+<div class="step">Sort the keyword columns alphabetically, keeping the original left-to-right order if letters repeat.</div>
+<div class="step">Read each column from top to bottom in that sorted order. The result is ciphertext.</div>
+</div></div>
+<div class="card"><h3>Keyword order</h3><p>For <b>Z E B R A</b>, alphabetical order is <b>A B E R Z</b>.</p><p>The corresponding original column positions are:</p><p class="accent" style="font-size:1.5rem;font-weight:800">5 → 3 → 2 → 4 → 1</p><p class="muted">This ordering determines the sequence in which columns are read.</p></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Illustrative grid</h3><p class="muted">The live tool below generates the exact grid for your own message and keyword.</p><div class="matrix-wrap"><table class="matrix"><tr><th>Z</th><th>E</th><th>B</th><th>R</th><th>A</th></tr><tr><td>W</td><td>E</td><td>A</td><td>R</td><td>E</td></tr><tr><td>D</td><td>I</td><td>S</td><td>C</td><td>O</td></tr><tr><td>V</td><td>E</td><td>R</td><td>E</td><td>D</td></tr></table></div><p class="muted">Read columns in alphabetical keyword order: A, B, E, R, Z.</p></div>
+</section>
+
+<section id="tool">
+<div class="section-head"><h2>03. Interactive Encryption &amp; Decryption</h2><p>Try the algorithm yourself. Use the same keyword to decrypt.</p></div>
+<div class="grid">
+<div class="card"><h3>Encrypt a message</h3><label for="plain">Plaintext</label><textarea id="plain" placeholder="Enter a message, e.g. MEET ME AFTER CLASS"></textarea><label for="key">Secret keyword</label><input id="key" value="ZEBRA" placeholder="Enter keyword (letters only)"><button class="btn" id="encrypt">Encrypt message</button><div class="result" id="encResult" aria-live="polite">Your ciphertext will appear here.</div><div id="encGrid"></div></div>
+<div class="card"><h3>Decrypt a message</h3><label for="cipher">Ciphertext</label><textarea id="cipher" placeholder="Paste ciphertext here"></textarea><label for="key2">Secret keyword</label><input id="key2" value="ZEBRA" placeholder="Enter the same keyword"><button class="btn" id="decrypt">Decrypt message</button><div class="result" id="decResult" aria-live="polite">Your decrypted message will appear here.</div></div>
+</div>
+<p class="muted">Formatting note: The demo converts text to uppercase and removes spaces, digits, and punctuation. Padding X characters are retained after decryption because the original message length is not stored.</p>
+</section>
+
+<section id="security">
+<div class="section-head"><h2>04. Attacks, Limitations &amp; Countermeasures</h2><p>Understanding why a classical cipher is not suitable for modern security.</p></div>
+<div class="grid">
+<div class="card"><h3>Possible attacks</h3><ul>
+<li><b>Brute-force search:</b> An attacker tries possible column arrangements or likely keys until readable text appears.</li>
+<li><b>Known-plaintext analysis:</b> If an attacker knows part of the original message and its ciphertext, that information can help infer the transposition pattern.</li>
+<li><b>Pattern and language analysis:</b> Word patterns, repeated structures, and likely language can help identify a plausible rearrangement.</li>
+<li><b>Key guessing:</b> Common words or predictable keywords may be easier to guess.</li>
+</ul></div>
+<div class="card"><h3>Limitations</h3><ul>
+<li>It preserves the original letters and their frequencies.</li><li>Short messages may reveal patterns and are easier to analyze.</li><li>Security depends heavily on keeping the key secret.</li><li>It provides no authentication or integrity protection.</li><li>It has a small practical security level compared with modern cryptography.</li>
+</ul></div>
+<div class="card"><h3>Countermeasures (for learning)</h3><ul>
+<li>Avoid predictable or reused keywords in classroom demonstrations.</li><li>Combining transposition with substitution can make simple analysis harder, but does not make it modern-secure.</li><li>For real applications, use established, reviewed encryption such as authenticated encryption (for example, AES-GCM) through trusted libraries.</li><li>Protect keys using appropriate key-management practices.</li>
+</ul></div>
+<div class="card"><h3>Security takeaway</h3><p>Columnar transposition changes character positions, not character identities. Letter-frequency counts therefore remain unchanged, which is a major weakness. It should be treated as a teaching tool, not a real-world security solution.</p></div>
+</div>
+</section>
+
+<section id="applications">
+<div class="section-head"><h2>05. Real-Life Applications</h2><p>Where this technique fits in practice.</p></div>
+<div class="card"><ul>
+<li><b>Historical cryptography:</b> Transposition methods were used in historical manual and military cipher systems.</li>
+<li><b>Cryptography education:</b> It demonstrates the distinction between substitution (changing symbols) and transposition (reordering symbols).</li>
+<li><b>Puzzles and recreational cryptography:</b> It is used in cipher challenges and puzzle activities.</li>
+</ul><p class="notice">It is not used as a standalone secure encryption method in modern applications. Modern systems rely on extensively analyzed cryptographic algorithms and protocols.</p></div>
+</section>
+
+<footer>Submitted by M. Awaiz Munawar · 25011598-147 · Information Security Project</footer>
+</main>
+<script>
+function clean(s){return (s||"").toUpperCase().replace(/[^A-Z]/g,"")}
+function orderFor(key){return [...key].map((ch,i)=>({ch,i})).sort((a,b)=>a.ch.localeCompare(b.ch)||a.i-b.i).map(x=>x.i)}
+function encryptText(text,key){
+ const p=clean(text), k=clean(key); if(!p) throw Error("Enter a plaintext containing at least one letter."); if(!k) throw Error("Enter a keyword containing at least one letter.");
+ const rows=Math.ceil(p.length/k.length), padded=p.padEnd(rows*k.length,"X"), grid=[];
+ for(let r=0;r<rows;r++)grid.push(padded.slice(r*k.length,(r+1)*k.length).split(""));
+ let out=""; for(const c of orderFor(k))for(let r=0;r<rows;r++)out+=grid[r][c];
+ return {out,grid,key:k,order:orderFor(k)};
+}
+function decryptText(text,key){
+ const c=clean(text), k=clean(key); if(!c) throw Error("Enter ciphertext containing at least one letter."); if(!k) throw Error("Enter a keyword containing at least one letter.");
+ if(c.length%k.length!==0) throw Error("Ciphertext length must be divisible by keyword length for this padded-grid version.");
+ const rows=c.length/k.length, grid=Array.from({length:rows},()=>Array(k.length)), order=orderFor(k); let pos=0;
+ for(const col of order)for(let r=0;r<rows;r++)grid[r][col]=c[pos++];
+ return grid.map(row=>row.join("")).join("");
+}
+function showGrid(data){
+ let h='<div class="matrix-wrap"><table class="matrix"><tr>'+[...data.key].map(x=>`<th>${x}</th>`).join("")+'</tr>';
+ for(const row of data.grid)h+='<tr>'+row.map(x=>`<td>${x}</td>`).join("")+'</tr>';
+ return h+'</table></div><p class="muted">Column read order: '+data.order.map(i=>data.key[i]).join(" → ")+'</p>';
+}
+document.getElementById("encrypt").addEventListener("click",()=>{
+ const result=document.getElementById("encResult"),grid=document.getElementById("encGrid");
+ try{const d=encryptText(document.getElementById("plain").value,document.getElementById("key").value);result.textContent="Ciphertext: "+d.out;grid.innerHTML=showGrid(d);document.getElementById("cipher").value=d.out;document.getElementById("key2").value=d.key}
+ catch(e){result.textContent=e.message;grid.innerHTML=""}
+});
+document.getElementById("decrypt").addEventListener("click",()=>{
+ const result=document.getElementById("decResult");
+ try{result.textContent="Decrypted text: "+decryptText(document.getElementById("cipher").value,document.getElementById("key2").value)}
+ catch(e){result.textContent=e.message}
+});
+</script>
+</body>
+</html>
